@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physician Migration Checklist: India → Germany 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin: 8px 0;
+        }
+
+        .profile-info {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .phase {
+            margin-bottom: 40px;
+        }
+
+        .phase-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .phase-title h2 {
+            font-size: 1.5em;
+            color: #333;
+            flex: 1;
+        }
+
+        .phase-icon {
+            font-size: 1.8em;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .phase-subtitle {
+            color: #666;
+            font-size: 0.95em;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .checklist li:hover {
+            background: #f0f0f0;
+            border-left-color: #667eea;
+        }
+
+        .checklist-item-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .checklist input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #667eea;
+            flex-shrink: 0;
+        }
+
+        .checklist input[type="checkbox"]:checked + .task-content label {
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .checklist label {
+            flex: 1;
+            cursor: pointer;
+            color: #333;
+            line-height: 1.4;
+            transition: all 0.3s ease;
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .notes-toggle {
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            font-size: 0.85em;
+            padding: 4px 8px;
+            margin-top: 8px;
+            text-decoration: underline;
+            transition: all 0.3s ease;
+        }
+
+        .notes-toggle:hover {
+            color: #764ba2;
+        }
+
+        .notes-section {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+            display: none;
+        }
+
+        .notes-section.visible {
+            display: block;
+        }
+
+        .notes-section textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.9em;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .notes-section textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .notes-section label {
+            display: block;
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 6px;
+            cursor: default;
+        }
+
+        .progress-section {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .backup-controls {
+            background: #fff3cd;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            border-left: 4px solid #ffc107;
+        }
+
+        .backup-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .backup-button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .backup-button.secondary {
+            background: #6c757d;
+        }
+
+        .backup-button.secondary:hover {
+            background: #5a6268;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .backup-info {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .sync-status {
+            font-size: 0.85em;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .sync-status.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .sync-status.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .phase-title h2 {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🩺 Master Checklist: Physician Migration</h1>
+            <p style="font-size: 1.3em;">India ➡️ Germany 2026</p>
+            <div class="profile-info">
+                <p><strong>Profile:</strong> DNB Pulmonology</p>
+                <p><strong>Current Role:</strong> Associate Consultant, Apollo Bangalore</p>
+                <p><strong>Target:</strong> Full Approbation & Specialist Recognition (Facharzt)</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="progress-section">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong>Overall Progress</strong>
+                        <p class="progress-text" id="progressText">0 / 0 tasks completed</p>
+                    </div>
+                    <div style="flex: 1; margin-left: 20px;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="backup-controls">
+                <strong>💾 Backup & Sync:</strong>
+                <button class="backup-button" onclick="saveToHTML()">💾 Save & Export HTML</button>
+                <button class="backup-button" onclick="exportData()">📥 Download Notes (JSON)</button>
+                <button class="backup-button secondary" onclick="document.getElementById('fileInput').click()">📤 Upload Notes</button>
+                <input type="file" id="fileInput" accept=".json,.html" onchange="importData(event)">
+                <button class="backup-button secondary" onclick="clearAllData()" style="margin-left: auto;">🗑️ Clear All</button>
+                <div class="sync-status" id="syncStatus"></div>
+            </div>
+            <div class="backup-info">
+                💡 <strong>How it works:</strong> Click "Save & Export HTML" to download an updated HTML file with all notes embedded. Open that file anytime to have all your notes pre-loaded!
+            </div>
+
+            <!-- Phase 1 -->
+            <div class="phase">
+                <div class="phase-title">
+                    <span class="phase-icon">🇮🇳</span>
+                    <div>
+                        <h2>Phase 1: Preparation in India</h2>
+                        <div class="phase-subtitle">The "Groundwork"</div>
+                    </div>
+                </div>
+                <ul class="checklist" data-phase="1">
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task1-1">
+                            <div class="task-content">
+                                <label for="task1-1"><strong>German B2 General:</strong> Enroll in intensive Goethe/ÖSD/telc B2 course.</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes1-1', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes1-1">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes1-1"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task1-2">
+                            <div class="task-content">
+                                <label for="task1-2"><strong>DNB Logbook Audit:</strong> Verify "Independent" numbers for Bronchoscopy (200), Pleural Drainage (50), and ICU (6 months).</label>
+                                <button class="notes-toggle" onclick="toggleNotes(\'notes1-2\', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes1-2">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes1-2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task1-3">
+                            <div class="task-content">
+                                <label for="task1-3"><strong>Apollo Reference Letter:</strong> Secure a qualitative "Arbeitszeugnis" detailing Consultant-level interventional duties.</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes1-3', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes1-3">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes1-3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task1-4">
+                            <div class="task-content">
+                                <label for="task1-4"><strong>Academic Legalization:</strong> Get MEA Apostille on MBBS and DNB Degree certificates.</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes1-4', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes1-4">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes1-4"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task1-5">
+                            <div class="task-content">
+                                <label for="task1-5"><strong>Transcript Retrieval:</strong> Obtain official university transcripts for MBBS and DNB theory/practical marks.</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes1-5', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes1-5">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes1-5"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task1-6">
+                            <div class="task-content">
+                                <label for="task1-6"><strong>State Selection:</strong> Choose a target Bundesland (e.g., NRW for Pulm clinics or Lower Saxony for speed).</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes1-6', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes1-6">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes1-6"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="phase">
+                <div class="phase-title">
+                    <span class="phase-icon">📋</span>
+                    <div>
+                        <h2>Phase 2: Official Recognition</h2>
+                        <div class="phase-subtitle">The "Defizitbescheid"</div>
+                    </div>
+                </div>
+                <ul class="checklist" data-phase="2">
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task2-1">
+                            <div class="task-content">
+                                <label for="task2-1"><strong>Sworn Translation:</strong> Have all docs translated by a German-court-authorized translator.</label>
+                                <button class="notes-toggle" onclick="toggleNotes(\'notes2-1\', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes2-1">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes2-1"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task2-2">
+                            <div class="task-content">
+                                <label for="task2-2"><strong>Approbation Application:</strong> Submit file to the Landesprüfungsamt (LPA) of the target state.</label>
+                                <button class="notes-toggle" onclick="toggleNotes(\'notes2-2\', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes2-2">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes2-2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task2-3">
+                            <div class="task-content">
+                                <label for="task2-3"><strong>Defizitbescheid Receipt:</strong> Receive official letter confirming degree equivalence "gaps" to be closed by exams.</label>
+                                <button class="notes-toggle" onclick="toggleNotes(\'notes2-3\', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes2-3">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes2-3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task2-4">
+                            <div class="task-content">
+                                <label for="task2-4"><strong>Certificate of Good Standing (CGS):</strong> Request from Karnataka Medical Council (valid for 3 months only).</label>
+                                <button class="notes-toggle" onclick="toggleNotes(\'notes2-4\', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes2-4">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes2-4"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task2-5">
+                            <div class="task-content">
+                                <label for="task2-5"><strong>Police Clearance (PCC):</strong> Obtain from Passport Seva Kendra (valid for 3 months only).</label>
+                                <button class="notes-toggle" onclick="toggleNotes(\'notes2-5\', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes2-5">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes2-5"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="phase">
+                <div class="phase-title">
+                    <span class="phase-icon">💰</span>
+                    <div>
+                        <h2>Phase 3: Financials & Visa</h2>
+                        <div class="phase-subtitle">The "Exit Strategy"</div>
+                    </div>
+                </div>
+                <ul class="checklist" data-phase="3">
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task3-1">
+                            <div class="task-content">
+                                <label for="task3-1"><strong>Sperrkonto (Blocked Account):</strong> Deposit €13,092 (2026 requirement: €1,091/mo).</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes3-1', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes3-1">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes3-1"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task3-2">
+                            <div class="task-content">
+                                <label for="task3-2"><strong>Visa Application:</strong> Apply for Section 16d (Recognition) or Opportunity Card (Chancenkarte).</label>
+                                <button class="notes-toggle" onclick="toggleNotes(\'notes3-2\', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes3-2">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes3-2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task3-3">
+                            <div class="task-content">
+                                <label for="task3-3"><strong>Travel Insurance:</strong> Secure "Incoming" health insurance (e.g., Mawista or Care Concept).</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes3-3', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes3-3">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes3-3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task3-4">
+                            <div class="task-content">
+                                <label for="task3-4"><strong>Travel:</strong> Book flight to Germany (Targeting 2-3 months before the FSP exam).</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes3-4', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes3-4">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes3-4"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Phase 4 -->
+            <div class="phase">
+                <div class="phase-title">
+                    <span class="phase-icon">🇩🇪</span>
+                    <div>
+                        <h2>Phase 4: Licensing in Germany</h2>
+                        <div class="phase-subtitle">The "Clinical Entrance"</div>
+                    </div>
+                </div>
+                <ul class="checklist" data-phase="4">
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task4-1">
+                            <div class="task-content">
+                                <label for="task4-1"><strong>Medical C1 Course:</strong> Enroll in FSP-Preparation course upon arrival.</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes4-1', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes4-1">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes4-1"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task4-2">
+                            <div class="task-content">
+                                <label for="task4-2"><strong>Hospitation (Observership):</strong> Secure a 4-8 week unpaid clinical stint in a Pulmonology department.</label>
+                                <button class="notes-toggle" onclick="toggleNotes(\'notes4-2\', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes4-2">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes4-2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task4-3">
+                            <div class="task-content">
+                                <label for="task4-3"><strong>Fachsprachprüfung (FSP):</strong> Pass the Medical Language Exam at the State Medical Chamber.</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes4-3', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes4-3">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes4-3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task4-4">
+                            <div class="task-content">
+                                <label for="task4-4"><strong>Berufserlaubnis:</strong> Apply for the temporary license (valid for 2 years) based on FSP pass.</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes4-4', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes4-4">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes4-4"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task4-5">
+                            <div class="task-content">
+                                <label for="task4-5"><strong>Job Search:</strong> Secure an "Assistenzarzt" position (Target Salary: €6,500+ with your experience).</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes4-5', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes4-5">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes4-5"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Phase 5 -->
+            <div class="phase">
+                <div class="phase-title">
+                    <span class="phase-icon">🎓</span>
+                    <div>
+                        <h2>Phase 5: Permanent Status</h2>
+                        <div class="phase-subtitle">The "End Goal"</div>
+                    </div>
+                </div>
+                <ul class="checklist" data-phase="5">
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task5-1">
+                            <div class="task-content">
+                                <label for="task5-1"><strong>EU Blue Card:</strong> Switch visa once a contract meeting the 2026 threshold (€45,934.20) is signed.</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes5-1', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes5-1">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes5-1"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task5-2">
+                            <div class="task-content">
+                                <label for="task5-2"><strong>Kenntnisprüfung (KP):</strong> Pass the Medical Knowledge Exam (Internal Med, Surgery, Pharma).</label>
+                                <button class="notes-toggle" onclick="toggleNotes(\'notes5-2\', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes5-2">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes5-2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task5-3">
+                            <div class="task-content">
+                                <label for="task5-3"><strong>Full Approbation:</strong> Receive the lifelong, unrestricted German Medical License.</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes5-3', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes5-3">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes5-3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task5-4">
+                            <div class="task-content">
+                                <label for="task5-4"><strong>Specialist Recognition:</strong> Submit DNB + Apollo experience to the Medical Chamber for "Facharzt" title.</label>
+                                <button class="notes-toggle" onclick="toggleNotes('notes5-4', event)">+ Add Notes</button>
+                                <div class="notes-section" id="notes5-4">
+                                    <label>Notes:</label>
+                                    <textarea placeholder="Add your notes here..." data-task="notes5-4"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📌 Last Updated: February 2026 | Stay organized, track progress, and achieve your goal! 🚀</p>
+        </div>
+    </div>
+
+    <script>
+        // Helper function to escape regex special characters
+        function escapeRegex(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        // Save current state to HTML file
+        function saveToHTML() {
+            // Get current HTML
+            let htmlContent = document.documentElement.outerHTML;
+
+            // Collect all textarea values
+            const allTextareas = document.querySelectorAll('textarea');
+            allTextareas.forEach(textarea => {
+                const taskId = textarea.dataset.task;
+                const content = textarea.value;
+                // Find and update the textarea in the HTML with this data attribute
+                const pattern = new RegExp(`(<textarea[^>]*data-task="${escapeRegex(taskId)}"[^>]*>)([^<]*)(</textarea>)`, 'g');
+                htmlContent = htmlContent.replace(pattern, `$1${escapeHtml(content)}$3`);
+            });
+
+            // Collect checkbox states
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            allCheckboxes.forEach((checkbox) => {
+                const isChecked = checkbox.checked;
+                const id = checkbox.id;
+                // Add checked attribute to matching checkboxes
+                if (isChecked) {
+                    const pattern = new RegExp(`(<input[^>]*id="${escapeRegex(id)}"[^>]*)>`, 'g');
+                    htmlContent = htmlContent.replace(pattern, `$1 checked>`);
+                } else {
+                    const pattern = new RegExp(`(<input[^>]*id="${escapeRegex(id)}"[^>]*) checked>`, 'g');
+                    htmlContent = htmlContent.replace(pattern, `$1>`);
+                }
+            });
+
+            // Mark notes sections that should be visible
+            allTextareas.forEach(textarea => {
+                const notesSection = textarea.closest('.notes-section');
+                if (notesSection && notesSection.classList.contains('visible')) {
+                    const notesId = notesSection.id;
+                    // Add a data attribute to mark it as visible
+                    const pattern = new RegExp(`(<div[^>]*id="${escapeRegex(notesId)}"[^>]*)`, 'g');
+                    htmlContent = htmlContent.replace(pattern, `$1 data-visible="true"`);
+                }
+            });
+
+            // Add initialization code to load visible notes (don't nest script tag inside string)
+            const initScript = `
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var visibleSections = document.querySelectorAll('[data-visible="true"]');
+            visibleSections.forEach(function(section) {
+                section.classList.add('visible');
+                var btn = section.closest('.task-content');
+                if (btn) {
+                    var button = btn.querySelector('.notes-toggle');
+                    if (button) button.textContent = '- Hide Notes';
+                }
+            });
+        });
+        <\/script>`;
+
+            // Replace closing body tag
+            htmlContent = htmlContent.replace('</body>', initScript + '\n</body>');
+
+            // Create blob and download
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `physician-migration-checklist-${new Date().toISOString().split('T')[0]}.html`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showSyncStatus('✅ HTML file saved with all notes & progress!', 'success');
+        }
+
+        // Helper function to escape HTML
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // Export data to JSON file
+        function exportData() {
+            const data = {
+                timestamp: new Date().toISOString(),
+                tasks: {},
+                notes: {}
+            };
+
+            // Collect all tasks
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            allCheckboxes.forEach((checkbox, index) => {
+                data.tasks[`task-${index}`] = checkbox.checked;
+            });
+
+            // Collect all notes
+            const allTextareas = document.querySelectorAll('textarea');
+            allTextareas.forEach(textarea => {
+                const taskId = textarea.dataset.task;
+                const content = textarea.value;
+                if (content) {
+                    data.notes[taskId] = content;
+                }
+            });
+
+            // Create and download file
+            const jsonString = JSON.stringify(data, null, 2);
+            const blob = new Blob([jsonString], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `physician-migration-backup-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showSyncStatus('✅ JSON backup downloaded successfully!', 'success');
+        }
+
+        // Import data from JSON file
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+
+                    // Restore tasks
+                    const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+                    allCheckboxes.forEach((checkbox, index) => {
+                        const key = `task-${index}`;
+                        if (data.tasks[key] !== undefined) {
+                            checkbox.checked = data.tasks[key];
+                        }
+                    });
+
+                    // Restore notes
+                    const allTextareas = document.querySelectorAll('textarea');
+                    allTextareas.forEach(textarea => {
+                        const taskId = textarea.dataset.task;
+                        if (data.notes[taskId]) {
+                            textarea.value = data.notes[taskId];
+                            // Show notes section if it has content
+                            textarea.closest('.notes-section').classList.add('visible');
+                            const button = textarea.closest('.task-content').querySelector('.notes-toggle');
+                            button.textContent = '- Hide Notes';
+                        }
+                    });
+
+                    // Save to localStorage
+                    Object.entries(data.tasks).forEach(([key, value]) => {
+                        localStorage.setItem(key, value);
+                    });
+                    Object.entries(data.notes).forEach(([key, value]) => {
+                        localStorage.setItem(`note-${key}`, value);
+                    });
+
+                    updateProgress();
+                    showSyncStatus(`✅ Data restored! Imported from ${new Date(data.timestamp).toLocaleDateString()}`, 'success');
+                } catch (error) {
+                    showSyncStatus('❌ Error importing file. Make sure it\'s a valid backup file.', 'error');
+                    console.error('Import error:', error);
+                }
+                event.target.value = ''; // Reset file input
+            };
+            reader.readAsText(file);
+        }
+
+        // Clear all data
+        function clearAllData() {
+            if (confirm('⚠️ Are you sure you want to clear ALL tasks and notes? This cannot be undone!')) {
+                localStorage.clear();
+                location.reload();
+                showSyncStatus('🗑️ All data cleared', 'success');
+            }
+        }
+
+        // Show sync status message
+        function showSyncStatus(message, type) {
+            const statusEl = document.getElementById('syncStatus');
+            statusEl.textContent = message;
+            statusEl.className = `sync-status ${type}`;
+            setTimeout(() => {
+                statusEl.className = 'sync-status';
+            }, 3000);
+        }
+
+        // Toggle notes section visibility
+        function toggleNotes(notesId, evt) {
+            const notesSection = document.getElementById(notesId);
+            const button = evt || event.target;
+            
+            notesSection.classList.toggle('visible');
+            
+            if (notesSection.classList.contains('visible')) {
+                button.textContent = '- Hide Notes';
+                const textarea = notesSection.querySelector('textarea');
+                textarea.focus();
+            } else {
+                button.textContent = '+ Add Notes';
+            }
+        }
+
+        // Track progress across all checkboxes
+        function updateProgress() {
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checkedCheckboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            const total = allCheckboxes.length;
+            const completed = checkedCheckboxes.length;
+
+            const percentage = total > 0 ? (completed / total) * 100 : 0;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `${completed} / ${total} tasks completed`;
+
+            // Save progress to localStorage
+            allCheckboxes.forEach((checkbox, index) => {
+                localStorage.setItem(`task-${index}`, checkbox.checked);
+            });
+        }
+
+        // Save notes to localStorage
+        function saveNote(taskId, content) {
+            localStorage.setItem(`note-${taskId}`, content);
+        }
+
+        // Load notes from localStorage
+        function loadNotes() {
+            const allTextareas = document.querySelectorAll('textarea');
+            allTextareas.forEach(textarea => {
+                const taskId = textarea.dataset.task;
+                const saved = localStorage.getItem(`note-${taskId}`);
+                if (saved) {
+                    textarea.value = saved;
+                    // Show notes section if it has content
+                    textarea.closest('.notes-section').classList.add('visible');
+                    const button = textarea.closest('.task-content').querySelector('.notes-toggle');
+                    button.textContent = '- Hide Notes';
+                }
+            });
+        }
+
+        // Initialize checkboxes from localStorage
+        function loadProgress() {
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            allCheckboxes.forEach((checkbox, index) => {
+                const saved = localStorage.getItem(`task-${index}`);
+                if (saved === 'true') {
+                    checkbox.checked = true;
+                }
+            });
+            updateProgress();
+            loadNotes();
+        }
+
+        // Add event listeners to all checkboxes
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', updateProgress);
+        });
+
+        // Add event listeners to all textareas for note-taking
+        document.querySelectorAll('textarea').forEach(textarea => {
+            textarea.addEventListener('input', function() {
+                saveNote(this.dataset.task, this.value);
+            });
+        });
+
+        // Load saved progress on page load
+        window.addEventListener('DOMContentLoaded', loadProgress);
+    </script>
+</body>
+</html>
